@@ -1281,6 +1281,25 @@ const COST_CATALOG_DATA: CostGroup[] = [
     "needsReview": false
   },
   {
+    "name": "티니 위시",
+    "aliases": [
+      "티니위시",
+      "타니 위시",
+      "타니위시"
+    ],
+    "sizes": [
+      [
+        "티니 위시",
+        15000
+      ],
+      [
+        "타니 위시",
+        15000
+      ]
+    ],
+    "needsReview": false
+  },
+  {
     "name": "냉감 스노우리지",
     "aliases": [
       "스노우리지",
