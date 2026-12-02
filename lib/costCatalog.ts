@@ -1281,6 +1281,38 @@ const COST_CATALOG_DATA: CostGroup[] = [
     "needsReview": false
   },
   {
+    "name": "코스터 쇼핑백",
+    "aliases": [
+      "코스터 선물용 쇼핑백",
+      "니트 코스터 쇼핑백",
+      "니트 코스터 선물용 쇼핑백"
+    ],
+    "sizes": [
+      [
+        "쇼핑백",
+        700
+      ]
+    ],
+    "needsReview": false
+  },
+  {
+    "name": "블랭킷 쇼핑백",
+    "aliases": [
+      "블랭킷 선물용 쇼핑백",
+      "블랭켓 쇼핑백",
+      "블랭켓 선물용 쇼핑백",
+      "니트 블랭킷 쇼핑백",
+      "니트 블랭켓 쇼핑백"
+    ],
+    "sizes": [
+      [
+        "쇼핑백",
+        1200
+      ]
+    ],
+    "needsReview": false
+  },
+  {
     "name": "니트 코스터",
     "sizes": [
       [
@@ -1631,6 +1663,20 @@ function scoreEntry(input: MatchInput, entry: CostEntry): CostMatch | null {
   const productName = input.productName ?? "";
   const optionName = input.optionName ?? "";
   const inputText = `${productName} ${optionName}`.trim();
+
+  const isShoppingBag = compactText(inputText).includes("쇼핑백");
+  if (isShoppingBag !== compactText(entry.standardName).includes("쇼핑백")) {
+    return null;
+  }
+
+  if (
+    isShoppingBag &&
+    !compactText(inputText)
+      .replace(/블랭켓/g, "블랭킷")
+      .includes(compactText(entry.standardName).replace("쇼핑백", ""))
+  ) {
+    return null;
+  }
 
   if (entry.standardName === "니트 코스터") {
     const saleUnit =
