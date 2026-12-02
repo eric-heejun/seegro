@@ -1281,6 +1281,49 @@ const COST_CATALOG_DATA: CostGroup[] = [
     "needsReview": false
   },
   {
+    "name": "니트 코스터",
+    "sizes": [
+      [
+        "4p 세트",
+        7000
+      ],
+      [
+        "단품",
+        1700
+      ]
+    ],
+    "needsReview": false
+  },
+  {
+    "name": "니트 블랭킷",
+    "aliases": [
+      "니트 블랭켓",
+      "스파클 필링",
+      "페이보릿 애플",
+      "모노 그리드",
+      "두잉 낫띵"
+    ],
+    "sizes": [
+      [
+        "스파클 필링",
+        32955
+      ],
+      [
+        "페이보릿 애플",
+        32955
+      ],
+      [
+        "모노 그리드",
+        26388
+      ],
+      [
+        "두잉 낫띵",
+        26388
+      ]
+    ],
+    "needsReview": false
+  },
+  {
     "name": "티니 위시",
     "aliases": [
       "티니위시",
@@ -1443,6 +1486,24 @@ function hasCompatibleFold(entryOptionName: string, inputText: string) {
 
 type SaleUnit = "piece" | "set" | "";
 
+function getKnitCoasterSaleUnit(value: string): SaleUnit {
+  const normalized = value.toLowerCase().replace(/\s+/g, "");
+
+  if (/단품|낱개|낱장/.test(normalized)) {
+    return "piece";
+  }
+
+  if (/4p|4개|4장|3\+1|세트|set/.test(normalized)) {
+    return "set";
+  }
+
+  if (/(?:^|[^0-9])1(?:pcs|p|개|장)(?![a-z0-9])/.test(normalized)) {
+    return "piece";
+  }
+
+  return "";
+}
+
 function getTileCarpetSaleUnit(value: string): SaleUnit {
   const normalized = value.toLowerCase().replace(/\s+/g, "");
 
@@ -1571,7 +1632,13 @@ function scoreEntry(input: MatchInput, entry: CostEntry): CostMatch | null {
   const optionName = input.optionName ?? "";
   const inputText = `${productName} ${optionName}`.trim();
 
-  if (!hasCompatibleSize(entry, `${optionName} ${productName}`)) {
+  if (entry.standardName === "니트 코스터") {
+    const saleUnit =
+      getKnitCoasterSaleUnit(optionName) || getKnitCoasterSaleUnit(productName);
+    if (!saleUnit || saleUnit !== getKnitCoasterSaleUnit(entry.optionName)) {
+      return null;
+    }
+  } else if (!hasCompatibleSize(entry, `${optionName} ${productName}`)) {
     return null;
   }
 
