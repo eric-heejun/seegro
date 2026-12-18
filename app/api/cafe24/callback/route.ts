@@ -51,38 +51,7 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  const response = new NextResponse(
-    `<!doctype html>
-      <html lang="ko">
-        <head>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <title>Cafe24 연결 완료</title>
-          <style>
-            body { margin: 0; font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f5f7f8; color: #202124; }
-            main { width: min(720px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0; }
-            section { border: 1px solid #d7dce2; border-radius: 8px; background: #fff; padding: 28px; }
-            h1 { margin: 0 0 12px; font-size: 28px; letter-spacing: 0; }
-            p { margin: 0 0 18px; color: #60646c; line-height: 1.6; }
-            a { color: #0f766e; font-weight: 700; }
-          </style>
-        </head>
-        <body>
-          <main>
-            <section>
-              <h1>Cafe24 연결 완료</h1>
-              <p>${state.mall_id} 쇼핑몰 인증이 완료되었습니다.</p>
-              <p><a href="/dashboard">주문 대시보드 열기</a></p>
-            </section>
-          </main>
-        </body>
-      </html>`,
-    {
-      headers: {
-        "Content-Type": "text/html; charset=utf-8"
-      }
-    }
-  );
+  const response = NextResponse.redirect(new URL("/dashboard", request.url));
 
   response.cookies.delete("cafe24_oauth_state");
   response.cookies.set("cafe24_mall_id", state.mall_id, {
