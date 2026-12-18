@@ -158,8 +158,8 @@ function yesNo(value: boolean | undefined) {
 
 export default function NaverDashboardPage() {
   const [orders, setOrders] = useState<Order[]>([]);
-  const [datePreset, setDatePreset] = useState<DatePresetId>("7d");
-  const [dateRange, setDateRange] = useState(() => getPresetRange(7));
+  const [datePreset, setDatePreset] = useState<DatePresetId>("today");
+  const [dateRange, setDateRange] = useState(() => getPresetRange(1));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [status, setStatus] = useState<NaverStatusPayload | null>(null);

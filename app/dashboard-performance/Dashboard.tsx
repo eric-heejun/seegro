@@ -260,8 +260,8 @@ export default function Dashboard() {
   const [shops, setShops] = useState<Shop[]>([]);
   const [orders, setOrders] = useState<Cafe24Order[]>([]);
   const [shopNo, setShopNo] = useState("all");
-  const [datePreset, setDatePreset] = useState<DatePresetId>("7d");
-  const [dateRange, setDateRange] = useState(() => getPresetRange(7));
+  const [datePreset, setDatePreset] = useState<DatePresetId>("today");
+  const [dateRange, setDateRange] = useState(() => getPresetRange(1));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [adSummary, setAdSummary] = useState<MetaAdsSummary | null>(null);
